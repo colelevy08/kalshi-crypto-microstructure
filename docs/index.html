@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The 4-Cent Haircut — Kalshi Crypto Microstructure Dataset</title>
+<meta name="description" content="38M Kalshi trade prints, 3M orderbook snapshots, and the measured 3.4–4.2¢/contract gap between paper and live trading on Kalshi's crypto binary markets.">
+<style>
+  :root { --bg:#0d1117; --fg:#e6edf3; --dim:#8b949e; --line:#21262d; --red:#f85149; --green:#3fb950; --accent:#58a6ff; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  main { max-width: 880px; margin: 0 auto; padding: 48px 20px 80px; }
+  h1 { font-size: 42px; letter-spacing: -1px; margin: 0 0 8px; }
+  h2 { font-size: 22px; margin: 48px 0 12px; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+  .sub { color: var(--dim); font-size: 18px; margin-bottom: 28px; }
+  img.hero, img.chart { width: 100%; border: 1px solid var(--line); border-radius: 8px; }
+  .stats { display:grid; grid-template-columns: repeat(auto-fit,minmax(180px,1fr)); gap:12px; margin: 28px 0; }
+  .stat { border:1px solid var(--line); border-radius:8px; padding:14px 16px; }
+  .stat b { display:block; font-size: 24px; }
+  .stat span { color: var(--dim); font-size: 13px; }
+  .red { color: var(--red); } .green { color: var(--green); }
+  table { width:100%; border-collapse: collapse; font-size: 15px; }
+  th, td { text-align:left; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+  th { color: var(--dim); font-weight: 600; }
+  .cta { display:inline-block; background:var(--green); color:#0d1117; font-weight:700; padding:14px 28px; border-radius:8px; text-decoration:none; font-size:18px; margin: 8px 12px 8px 0; }
+  .cta.secondary { background:transparent; border:1px solid var(--accent); color:var(--accent); }
+  ul { padding-left: 22px; } li { margin-bottom: 8px; }
+  .fine { color: var(--dim); font-size: 13px; margin-top: 40px; }
+  code { background:#161b22; padding:1px 6px; border-radius:4px; font-size:14px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>THE 4-CENT HAIRCUT</h1>
+  <p class="sub">What live execution on Kalshi actually costs — measured with real money, pre-registered tests, and 41 million recorded market events.</p>
+  <img class="hero" src="cover.png" alt="Paper trading equity curve +$627 vs real money −$6.44 over the same window">
+
+  <div class="stats">
+    <div class="stat"><b>38,036,415</b><span>exchange trade prints</span></div>
+    <div class="stat"><b>3,039,615</b><span>orderbook snapshots (full ladders)</span></div>
+    <div class="stat"><b>472</b><span>real-money fills</span></div>
+    <div class="stat"><b class="red">4.15¢</b><span>live-vs-shadow gap per contract</span></div>
+  </div>
+
+  <p>An autonomous bot traded Kalshi's 15-minute and 1-hour BTC/ETH/SOL/XRP binaries for three months while paper-trading the same signals in parallel. The paper record says <span class="green">+$627</span>. The real-money record says <span class="red">−$6.44</span>. This dataset + 20-page report is the complete measurement of where that difference goes — so your strategy doesn't have to learn it with your money.</p>
+
+  <p>
+    <a class="cta" href="https://example.com/PRODUCT_LINK">Get the full dataset + report — $49</a>
+    <a class="cta secondary" href="https://github.com/colelevy08/kalshi-crypto-microstructure">Free sample pack (GitHub)</a>
+  </p>
+
+  <h2>The measured findings</h2>
+  <ul>
+    <li><b>The haircut:</b> live fills cost 3.4–4.2¢/contract more than paper, three independent measurements. The whole 1,164-trade paper edge (+4.93¢/ct, t=3.91) is erased by it.</li>
+    <li><b>Placement drift:</b> the ask moves +5.4¢ mean against a taker between decision and fill (n=149).</li>
+    <li><b>Fees:</b> 186% of gross PnL on the full tape. Breakeven win rate at a 78¢ ask: ~80%.</li>
+    <li><b>Maker falsification:</b> join-the-touch loses −2.5 to −12¢/fill at $0 maker fees; a pre-registered 1.03M-fill markout study killed all six passive cells.</li>
+    <li><b>Calibration:</b> +9.5pp model overconfidence (Brier 0.206, Spiegelhalter Z=4.29); recalibration showed 97% of live trades had negative honest EV.</li>
+    <li><b>Efficiency battery:</b> favorite-longshot bias and a t=14.5 book-imbalance signal are real — and both smaller than the cost of harvesting them.</li>
+  </ul>
+
+  <img class="chart" src="spreads.png" alt="Median spread 1¢ on BTC, wider on alt markets">
+
+  <h2>What's in the pack</h2>
+  <table>
+    <tr><th>File</th><th>Rows</th><th>Contents</th></tr>
+    <tr><td><code>depth_trades.csv.gz</code></td><td>38.0M</td><td>Full exchange tape: price, size, taker side</td></tr>
+    <tr><td><code>depth_obs.csv.gz</code></td><td>3.0M</td><td>Book snapshots: top-of-book, depth, full ladder JSON</td></tr>
+    <tr><td><code>live_trades.csv</code></td><td>472</td><td>Real fills: decision px → fill → fee → settlement → PnL</td></tr>
+    <tr><td><code>shadow_trades.csv</code></td><td>3,001</td><td>Parallel paper record (live-vs-shadow analysis)</td></tr>
+    <tr><td><code>regime / balance / events</code></td><td>~460k</td><td>Regime classifications, equity log, trade lifecycle</td></tr>
+    <tr><td><code>REPORT.md</code></td><td>20 pp</td><td>Every finding above, with n's, dates, and methods</td></tr>
+    <tr><td><code>analysis.ipynb</code></td><td>—</td><td>Reproduces every headline number from the raw data</td></tr>
+  </table>
+  <p>Coverage: 2026-06-30 → 2026-08-15 UTC, every active 15M &amp; 1H BTC/ETH/SOL/XRP binary market. Schema docs and sha256 manifest included.</p>
+
+  <h2>Who this is for</h2>
+  <p>Quants evaluating prediction-market strategies · bot builders who want the execution-cost reality check before wiring real money · researchers who need clean high-frequency event-market data. <b>Not</b> a profitable-strategy sale: the honest finding is that these markets are efficient at the resolution retail can pay for. The data is the product.</p>
+
+  <p>
+    <a class="cta" href="https://example.com/PRODUCT_LINK">Buy the full pack — $49</a>
+  </p>
+
+  <p class="fine">Not investment advice. The publisher's own live record is −$6.44 — that's rather the point. Sample pack licensed CC BY-NC-ND 4.0. © 2026.</p>
+</main>
+</body>
+</html>
