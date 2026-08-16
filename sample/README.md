@@ -1,7 +1,7 @@
 # Sample — Kalshi Crypto Trading Data Product
 
 This directory contains a free evaluation sample of the full data product.
-Full product: https://example.com (placeholder — link TBD)
+Full product: https://colelevy08.github.io/kalshi-crypto-microstructure/
 
 ## Contents
 
